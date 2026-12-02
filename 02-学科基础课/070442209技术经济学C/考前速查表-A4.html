@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>技术经济学C 考前速查表</title>
+<style>
+  @page { size: A4; margin: 7mm 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #111; font-size: 9.6pt; line-height: 1.36; }
+  .page { width: 194mm; height: 283mm; padding: 0; overflow: hidden; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 15.5pt; margin: 0 0 1mm; letter-spacing: .5px; }
+  .sub { font-size: 9pt; color: #555; margin: 0 0 2.2mm; }
+  .tag { display: inline-block; background: #111; color: #fff; font-size: 8.4pt; padding: .4mm 1.6mm; border-radius: 1mm; margin-right: 1.5mm; }
+  .cols { column-count: 2; column-gap: 5mm; column-rule: .3pt solid #ddd; }
+  .blk { break-inside: avoid; margin: 0 0 2.1mm; }
+  .blk h2 { font-size: 10.1pt; margin: 0 0 1mm; padding: .6mm 0 .6mm 1.7mm; border-left: 2.2pt solid #111; background: #f1f1f1; }
+  .blk h2 em { font-style: normal; font-weight: 400; color: #666; font-size: 8.6pt; margin-left: 1.5mm; }
+  .f { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #fafafa; border: .3pt solid #e2e2e2; border-radius: .8mm; padding: 1mm 1.5mm; margin: .7mm 0; white-space: pre-wrap; }
+  .n { color: #555; font-size: 8.4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: .7mm 0; }
+  th, td { border: .3pt solid #d5d5d5; padding: .6mm 1.1mm; text-align: left; }
+  th { background: #f1f1f1; font-weight: 600; }
+  ol, ul { margin: .5mm 0 .5mm 4mm; padding: 0; }
+  li { margin: .3mm 0; }
+  .term { font-weight: 700; }
+  .term span { font-weight: 400; }
+  .warn { border: .4pt solid #111; border-left-width: 2.2pt; background: #fbfbfb; padding: 1mm 1.7mm; margin: 1mm 0; font-size: 8.6pt; }
+  /* 正面单独缩一档，保证一页装下 */
+  .front { font-size: 9.0pt; line-height: 1.30; }
+  .front .blk h2 { font-size: 9.9pt; }
+  .front .blk h2 em { font-size: 8.2pt; }
+  .front .f { font-size: 8.9pt; line-height: 1.24; }
+  .front .n { font-size: 8.3pt; }
+  .front table { font-size: 8.2pt; }
+  .front .warn { font-size: 8.1pt; }
+  .front .blk { margin-bottom: 1.6mm; }
+  .tagnew { display:inline-block; background:#111; color:#fff; font-size:6.4pt; line-height:1.5; padding:0 1.1mm; border-radius:.6mm; margin-left:1.2mm; vertical-align:1.2px; letter-spacing:.2px; }
+  .sym { font-size:7.4pt; color:#333; background:#f4f4f4; border-radius:.6mm; padding:.5mm 1.2mm; margin:.5mm 0 .8mm; line-height:1.35; }
+  .newline { border-left:2pt solid #999; padding-left:1.2mm; }
+  .foot { position: absolute; bottom: 0; left: 0; right: 0; border-top: .3pt solid #ccc; padding-top: .8mm; font-size: 7.8pt; color: #666; display: flex; justify-content: space-between; }
+  .kbd { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<!-- ============ 正面：公式 ============ -->
+<div class="page front">
+  <h1>技术经济学C · 期末速查表（正面）</h1>
+  <p class="sub"><span class="tag">2026-12-03 下午</span><span class="tag">半开卷·公式可带入</span>经4 考情：<b>等值换算与 NPV 每套必考</b>；现金流要素、互斥比选分值稳定；不确定性以名词/简答为主。管4 五线：折旧·赋权·挣值·成本测算·网络计划　<b>▲ 标签/竖线 = 本版新增</b></p>
+
+  <div class="cols">
+
+    <div class="blk">
+      <h2>0 等值换算<em>系数 (X/Y) 读作"已知 Y 求 X"</em></h2>
+      <div class="sym">P 现值｜F 终值｜A 年金｜i 每期利率｜n 期数</div>
+      <div class="f">F = P(1+i)^n                = P(F/P,i,n)
+P = F(1+i)^(-n)             = F(P/F,i,n)
+F = A[(1+i)^n−1]/i          = A(F/A,i,n)　年金终值
+A = F·i/[(1+i)^n−1]         = F(A/F,i,n)　偿债基金
+P = A[(1+i)^n−1]/[i(1+i)^n] = A(P/A,i,n)　年金现值
+A = P·i(1+i)^n/[(1+i)^n−1]  = P(A/P,i,n)　资金回收</div>
+      <div class="n">前两条为一次支付终值/现值；实际利率 i=(1+r/m)^m−1；永久年金 P=A/i；期初年金 ×(1+i)；系数查卷附表</div>
+    </div>
+
+    <div class="blk">
+      <h2>1 折旧<em>管4.4</em></h2>
+      <div class="sym">K0 原值｜S 残值｜G 清理费｜n 折旧年限｜d 年折旧额｜r 年折旧率</div>
+      <div class="f">d = (K0 − S + G)/n；r = d / K0 × 100%
+
+双倍余额：r = 2/n
+  前 n−2 年  d = 账面净值 × r
+  末两年    d = (账面净值 − 净残值)/2</div>
+      <div class="n newline">前几年<b>不减残值</b>，末两年转直线；<b>净残值 = 残值 − 清理费</b>；年数总和 d_t=(K0−S)(n−t+1)/[n(n+1)/2]</div>
+    </div>
+
+    <div class="blk">
+      <h2>2 赋权<em>管4.5 / 管2</em></h2>
+      <div class="sym">e 得分｜W 权重｜V 综合值｜U 方根值｜a 判断值｜λmax 最大特征值｜CI 一致性指标｜RI 随机指标｜CR 一致性比率</div>
+      <div class="f">e_i = 1 + 胜过个数；W_i = e_i/Σe
+V = Σ W_j · X_j
+U_j = (∏ a_jk)^(1/n)；W_j = U_j/ΣU
+λmax = (1/n)Σ(AW)_i/W_i
+CI = (λmax−n)/(n−1)；CR = CI/RI</div>
+      <div class="n">RI（n=3→9）：0.58 0.90 1.12 1.24 1.32 1.41 1.45；判据 <b>CR&lt;0.10</b></div>
+    </div>
+
+    <div class="blk">
+      <h2>3 成本与工作量<em>管1 / 管4.7</em></h2>
+      <div class="sym">t0/tm/tp 乐观/最可能/悲观｜CT 功能点计数｜TCF 调整系数｜Fi 复杂度因子｜M0 基本工作量｜M_S 调整后工作量｜T_d 工期｜C 成本｜U 影响因子｜a/b/c/d 回归系数｜KDSI 千行代码</div>
+      <div class="f">te = (t0 + 4t_m + t_p)/6
+专家法 te = (1/m)Σt_i
+成本 = 规模 × 成本费用率
+成本 = 工作量 × 工时费用率
+工作量 = 规模 / 劳动生产率
+FP = CT × TCF
+TCF = 0.65 + 0.01ΣF_i（F_i 0~5，14项）
+M0 = a·(KDSI)^b
+M_S = M0 × U
+T_d = c · M_S^d（月）
+C = M_S × 工时费率</div>
+      <div class="n newline">a/b：组织 2.4/1.05　半独立 3.0/1.12　嵌入 3.6/1.20；c/d：2.5/0.38　2.5/0.35　2.5/0.32</div>
+    </div>
+
+    <div class="blk">
+      <h2>4 软件生产函数<em>管1.3 · 三.3 专考</em><span class="tagnew">新增</span></h2>
+      <div class="sym">K 总工作量(人年)｜D 难度系数(人/月)｜t_d 交付期(年)｜r 峰值人数｜C 总费用｜S 源程序量｜E 环境因子</div>
+      <div class="f">K = D · t_d²
+r = D · t_d
+C = K × 工时费用率
+S = K^(1/3) · t_d^(4/3) · E</div>
+      <div class="n">D 若给的是人/月，先 ×12 换成人年；t_d 用年。开发阶段累计≈39.3%（常取40%）</div>
+    </div>
+
+    <div class="blk">
+      <h2>5 挣值<em>管4.6 · 考频最高</em><span class="tagnew">全加中文</span></h2>
+      <div class="sym">PV 计划价值｜EV 挣得价值｜AC 实际成本｜BAC 总预算｜CV 成本偏差｜SV 进度偏差｜CPI 成本绩效｜SPI 进度绩效｜EAC 完工估算｜VAC 完工偏差</div>
+      <div class="f">PV = BAC × 计划完成比例
+EV = BAC × 实际完成比例
+AC = 实际支出
+CV = EV − AC   &lt;0 超支
+SV = EV − PV   &lt;0 滞后
+CPI = EV/AC    &lt;1 超支
+SPI = EV/PV    &lt;1 滞后
+EAC = AC + (BAC−EV)/(CPI×SPI)
+VAC = BAC − EAC   &lt;0 将超支</div>
+      <div class="n">偏差不持续：EAC=AC+(BAC−EV)；持续：EAC=BAC/CPI</div>
+    </div>
+
+    <div class="blk">
+      <h2>6 网络计划<em>管3 / 管4.8</em></h2>
+      <div class="sym">ES 最早开始｜EF 最早完成｜LS 最迟开始｜LF 最迟完成｜TF 总时差｜FF 自由时差｜D 持续时间</div>
+      <div class="f">EF = ES + D；LF = LS + D
+TF = LS − ES = LF − EF
+FF = min(紧后ES) − EF</div>
+      <div class="n">顺推 ES/EF → 逆推 LF/LS → 求 TF/FF；<b>关键线路 = 最长路径</b>，关键工作 TF=0；标号法：b1=0 → b_j=max{b_i+D} → 终点=工期 → 逆推</div>
+    </div>
+
+    <div class="blk">
+      <h2>7 现金流要素<em>经4 必考链</em></h2>
+      <div class="sym">d 年折旧｜T 所得税率</div>
+      <div class="f">d = 投资 / n（直线法）
+利润总额 = 收入 − 经营成本 − d − 税金及附加
+税后利润 = 利润总额 × (1 − T)
+年净现金流 = 税后利润 + d</div>
+      <div class="n">也可：净现金流 = 收入 − 经营成本 − 税金 − 所得税；折旧<b>不付现但要加回</b></div>
+    </div>
+
+    <div class="blk">
+      <h2>8 互斥比选·不确定性<em>经4.5 / 经4.6</em></h2>
+      <div class="sym">NPV 净现值｜NAV 净年值｜PC 费用现值｜AC 费用年值｜NPVR 净现值率｜P 初投｜F 固定成本｜Cv 单位变动成本｜t 单位税金</div>
+      <div class="f">寿命相同：NPV 最大 / PC 最小
+寿命不同：NAV 最大 / AC 最小
+        或最小公倍数法统一后比 NPV
+资金受限：NPVR = NPV/投资现值 排序
+AC = P·(A/P,i,n) + 年支出
+PC 要求计算期相同，AC 不要求</div>
+      <div class="n">Q* = F/(P单价−Cv−t)　SAF =(ΔA/A)/(ΔF/F)</div>
+    </div>
+
+    <div class="blk">
+      <h2>9 单方案评价<em>经4 必考 · 15 分大题</em><span class="tagnew">新增</span></h2>
+      <div class="sym">NPV 净现值｜NAV 净年值｜PC 费用现值｜AC 费用年值｜IRR 内部收益率｜CI 现金流入｜CO 现金流出｜i0 基准收益率</div>
+      <div class="f">NPV = Σ (CI−CO)_t ·(P/F,i0,t)
+NAV = NPV ×(A/P,i0,n)
+PC  = Σ CO_t ·(P/F,i0,t)
+AC  = PC ×(A/P,i0,n)
+IRR：令 NPV(i)=0，插值求</div>
+      <div class="n"><b>判据</b>：NPV&gt;0 可行/=0 勉强/&lt;0 不可行（NAV 同）；寿命不同用 NAV、AC；<b>等额段在中段要二次折现</b>：(P/A,i,n)·(P/F,i,m)。</div>
+    </div>
+
+  </div>
+  <div class="foot"><span>技术经济学C 期末速查 · 正面（公式）</span><span>第 1 / 2 页</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ 背面：名词 ============ -->
+<div class="page">
+  <h1>技术经济学C · 期末速查表（背面）</h1>
+  <p class="sub"><span class="tag">答题套路</span>名词解释＝一句话定义 + 2~3 个采分点（特征/分类/作用）；带公式的直接写公式</p>
+
+  <div class="cols">
+
+    <div class="blk">
+      <h2>★ 老师课上逐字讲过的两条</h2>
+      <p><span class="term">塔克曼模型</span><span>：1965 年提出，团队发展五阶段——<b>形成期→激荡期→规范期→执行期→休整期</b>，描述团队从形成到结束的动态过程。</span></p>
+      <p><span class="term">关键线路</span><span>：网络计划中从开始到结束<b>总耗时最长</b>的路径；其上工作为关键活动，<b>总时差为零</b>，任一关键活动延误都会直接导致总工期延误，是进度控制的核心。</span></p>
+    </div>
+
+    <div class="blk">
+      <h2>价值工程（P5–P6）</h2>
+      <p><span class="term">价值工程 VE</span><span>：以<b>功能分析</b>为核心、以<b>最低寿命周期成本</b>可靠实现必要功能，从而提高对象价值的创造性活动。<b>V = F/C</b>。</span></p>
+      <p><span class="term">价值系数</span><span>：VI = 功能系数 FI / 成本系数 CI；<b>VI&lt;1 成本偏高</b>，为重点改进对象。</span></p>
+      <p><span class="term">ABC 分类法</span><span>：按成本由大到小排序并累计，划分 A/B/C 类，<b>优先抓 A 类</b>（少数项占大部分成本）。</span></p>
+      <p><span class="term">提高价值五途径</span><span>：双向型 F↑C→、节约型 F→C↓、改进型 F↑C↓、牺牲型 F↓C↓↓、投资型 F↑↑C↑（<b>课件命名，与部分教材对调</b>）。</span></p>
+    </div>
+
+    <div class="blk">
+      <h2>经济学模块</h2>
+      <p><span class="term">经济（四含义）</span><span>：①生产关系总和；②社会再生产各环节的经济活动；③国民经济的总称或各部门；④节约、节省。</span></p>
+      <p><span class="term">现金流量</span><span>：特定经济系统在一定时期内现金流入与流出的代数和；<b>NCF = CI − CO</b>。</span></p>
+      <p><span class="term">资金的时间价值</span><span>：资金随时间推移在生产流通中产生的增值；成因：可投资生息、承担风险与通胀、推迟消费需补偿。</span></p>
+      <p><span class="term">名义/实际利率</span><span>：名义利率按年给出未计年内复利；实际利率 i = (1+r/m)^m − 1。</span></p>
+      <p><span class="term">净现值 NPV</span><span>：寿命期内各年净现金流量按基准收益率折现到期初的现值之和；<b>NPV&gt;0 可行</b>（多方案取最大）。</span></p>
+      <p><span class="term">内部收益率 IRR</span><span>：使 NPV 恰为零的折现率，反映项目实际盈利能力；<b>IRR ≥ i0 可行</b>。</span></p>
+      <p><span class="term">投资回收期</span><span>：累计净现金流量由负转正所需时间；分静态/动态（折现）；只作辅助指标。</span></p>
+      <p><span class="term">敏感性分析</span><span>：研究评价指标对不确定因素变化的敏感程度、找出最敏感因素以识别风险来源的不确定性分析方法。</span></p>
+      <p><span class="term">机会成本</span><span>：资源用于某方案而放弃的其他方案中的最大收益（隐性成本，决策须计入）。</span></p>
+      <p><span class="term">沉没成本</span><span>：已发生且无法回收的支出，决策时应忽略。</span></p>
+      <p><span class="term">经济效果</span><span>：有用成果与劳动消耗之比；判据"成果一定消耗最小"或"消耗一定成果最大"。</span></p>
+    </div>
+
+    <div class="blk">
+      <h2>管理学模块</h2>
+      <p><span class="term">WBS</span><span>：以可交付成果为导向把项目工作逐层分解；最底层为<b>工作包</b>，是界定范围、控制费用、安排进度的基础。</span></p>
+      <p><span class="term">虚工作</span><span>：不消耗时间与资源的假想工作，只表达逻辑关系，持续时间 0。</span></p>
+      <p><span class="term">总时差/自由时差</span><span>：TF = LS−ES（不影响<b>总工期</b>的机动时间）；FF = min(紧后 ES)−EF（不影响<b>紧后最早开始</b>）。</span></p>
+      <p><span class="term">挣值管理 EVM</span><span>：把进度与成本统一为"价值"度量，用 PV/EV/AC 同时判断成本与进度状态。</span></p>
+      <p><span class="term">CPI / SPI</span><span>：CPI = EV/AC 成本效率（&gt;1 好）；SPI = EV/PV 进度效率（&gt;1 好）。</span></p>
+      <p><span class="term">无形磨损</span><span>：因科技进步、工艺改进、劳动生产率提高，使同类设备社会必要劳动时间减少或出现更优新设备，导致原设备贬值；<b>不涉及实体损坏</b>。</span></p>
+      <p><span class="term">撇脂定价</span><span>：生命周期初期定高价以短期收回投资、获取高额利润，随后分阶段降价；适用需求弹性小、技术领先的创新产品。</span></p>
+      <p><span class="term">支撑软件</span><span>：开发/维护/管理中使用的辅助软件（IDE、版本控制、数据库设计、测试工具、中间件等）。</span></p>
+      <p><span class="term">软件测试模型</span><span>：描述测试活动与开发过程关系的抽象框架；常见 V 模型、W 模型、H 模型。</span></p>
+      <p><span class="term">功能点 FP</span><span>：Albrecht 1979 年提出的功能规模度量，基于 5 个信息域（输入/输出/查询/文件/外部接口）加权求和再乘技术复杂度因子。</span></p>
+      <p><span class="term">COCOMO</span><span>：以代码规模（KDSI）为基础，按项目类型（组织/半独立/嵌入）估算工作量与工期；中级还乘工作量乘数 EAF。</span></p>
+      <p><span class="term">可行性研究</span><span>：决策前从市场、技术、财务、国民经济、风险等方面论证项目是否可行；阶段：机会研究→初步→详细→评估决策。</span></p>
+    </div>
+
+    <div class="blk">
+      <h2>易错点（考前扫一眼）</h2>
+      <ul>
+        <li>双倍余额递减：前几年<b>不减残值</b>，末两年才转直线</li>
+        <li>PV 用<b>计划</b>比例、EV 用<b>实际</b>比例，两者都乘 BAC</li>
+        <li>不能用 IRR 大小直接比互斥方案，要用 ΔIRR 或 NPV</li>
+        <li>关键线路是<b>最长</b>路径；压工期只压关键工作</li>
+        <li>一致性检验按 <b>CR = CI/RI &lt; 0.1</b>，不是 CI &lt; RI</li>
+        <li>价值系数 VI = 功能/成本，别写反</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <h2>答题规范（四步）</h2>
+      <div class="n">① 写已知 → ② 列公式 → ③ 代入 → ④ 答案+结论；<b>金额两位小数</b>；投资在<b>年初</b>、收益在<b>年末</b>；等额段在中间年要<b>二次折现</b>。</div>
+      <div class="warn"><b>半开卷</b>：公式与系数表可带入，练的是时点判断与系数选型。</div>
+    </div>
+
+  </div>
+  <div class="foot"><span>技术经济学C 期末速查 · 背面（名词 + 易错）</span><span>第 2 / 2 页</span></div>
+</div>
+
+</body>
+</html>
